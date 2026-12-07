@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarea 5 - Visualización de Datos y Tendencias en Big Data | UNAD</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1b2430;
+      --muted: #516072;
+      --primary: #143d6b;
+      --accent: #d97706;
+      --border: #dce3ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    header .course { font-weight: 600; letter-spacing: 0.2px; }
+    header .counter { opacity: 0.9; font-variant-numeric: tabular-nums; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 580px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 44px;
+      box-shadow: 0 8px 24px rgba(15, 35, 60, 0.06);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    h1 { color: var(--primary); font-size: 32px; margin: 0 0 12px; line-height: 1.2; }
+    h2 { color: var(--primary); font-size: 24px; margin: 0 0 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h3 { color: var(--primary); font-size: 17px; margin: 14px 0 6px; }
+    p, li { font-size: 16px; line-height: 1.55; color: var(--ink); }
+    .subtitle { font-size: 19px; color: var(--muted); margin-bottom: 24px; }
+    .meta-box {
+      border-left: 4px solid var(--accent);
+      padding: 12px 18px;
+      background: #f9fafc;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 14px 0; }
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fafcff;
+    }
+    .kpi .val { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .kpi .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 600; }
+    .img-wrap {
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      background: #fff;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 365px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .caption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .questions li { margin-bottom: 10px; }
+    footer {
+      padding: 12px 24px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-btns { display: flex; gap: 10px; }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:disabled { background: #b8c4d4; cursor: not-allowed; }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #cbd5e1; cursor: pointer;
+    }
+    .dot.active { background: var(--primary); }
+    @media (max-width: 820px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .slide { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="course">UNAD · Big Data (202016911) · Tarea 5 — Visualización de Datos y Tendencias</div>
+    <div class="counter" id="slideCounter">Diapositiva 1 / 8</div>
+  </header>
+
+  <main>
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div>
+        <p style="color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Universidad Nacional Abierta y a Distancia (UNAD)</p>
+        <h1>Visualización de Datos de Calidad del Aire en Colombia con Power BI y Tendencias en Big Data</h1>
+        <p class="subtitle">Tarea 5 — Fase 1: Proyecto de Visualización de Datos</p>
+        <div class="meta-box">
+          <strong>Estudiante:</strong> Paulo Andrés De los Reyes González (C.C. 1.143.451.533)<br />
+          <strong>Programa:</strong> Ingeniería de Sistemas · Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)<br />
+          <strong>Curso:</strong> Big Data — Código 202016911 (Grupo 16)<br />
+          <strong>Tutor:</strong> Ing. Fidias Rafael Barros Montes<br />
+          <strong>Fecha:</strong> Diciembre de 2026
+        </div>
+      </div>
+      <p style="font-size: 13px; color: var(--muted);">Use las flechas del teclado (← / →) o los botones inferiores para navegar.</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <h2>1. Conjunto de Datos y Preparación en Power Query</h2>
+        <p>Se utilizó el conjunto de datos <code>calidad_aire_colombia.csv</code>, construido con datos horarios de monitoreo ambiental en cinco departamentos colombianos entre enero y octubre de 2026.</p>
+        <div class="grid-4">
+          <div class="kpi"><div class="val">60.000</div><div class="lbl">Registros totales (10 columnas)</div></div>
+          <div class="kpi"><div class="val">59.091</div><div class="lbl">Mediciones válidas (909 Sin Dato)</div></div>
+          <div class="kpi"><div class="val">20 / 5</div><div class="lbl">Estaciones en 5 departamentos</div></div>
+          <div class="kpi"><div class="val">6</div><div class="lbl">Contaminantes monitoreados</div></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Campo</th><th>Tipo en Power BI</th><th>Descripción y tratamiento en Power Query</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>fecha_hora</code> / <code>Mes</code></td><td>DateTime / Texto</td><td>Marca temporal horaria (2026-01-01 a 2026-10-28) y columna derivada <code>yyyy-MM</code>.</td></tr>
+            <tr><td><code>departamento</code>, <code>municipio</code>, <code>estacion</code></td><td>Texto</td><td>Bogotá D.C., Antioquia, Valle del Cauca, Atlántico y Santander (9 municipios, 20 estaciones).</td></tr>
+            <tr><td><code>contaminante</code>, <code>concentracion</code></td><td>Texto / Decimal</td><td>PM10, PM2.5, O3, NO2, SO2 y CO; conversión numérica con cultura <code>en-US</code>.</td></tr>
+            <tr><td><code>temperatura_c</code>, <code>humedad_relativa_pct</code></td><td>Decimal</td><td>Variables meteorológicas asociadas a cada lectura horaria.</td></tr>
+            <tr><td><code>clasificacion_ica</code></td><td>Texto</td><td>Buena (69,56%), Aceptable (25,93%), Dañina a Grupos Sensibles (2,83%), Sin Dato (1,51%), Dañina (0,10%), Moderada (0,06%).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="caption">Fuente: Elaboración propia a partir del archivo <code>calidad_aire_colombia.csv</code>.</div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <h2>2. Objetivos, Preguntas y Herramienta Seleccionada</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Preguntas de análisis planteadas</h3>
+            <ol class="questions">
+              <li><strong>P1:</strong> ¿Cómo se distribuyen los 60.000 registros según las categorías del Índice de Calidad del Aire (ICA)?</li>
+              <li><strong>P2:</strong> ¿Qué contaminantes presentan las mayores concentraciones promedio durante 2026?</li>
+              <li><strong>P3:</strong> ¿Qué departamentos registran los niveles más altos de PM2.5 y más alertas ICA?</li>
+              <li><strong>P4:</strong> ¿Cómo evoluciona mensualmente la concentración promedio de PM2.5 y PM10 entre enero y octubre de 2026?</li>
+              <li><strong>P5:</strong> ¿Qué estaciones muestran mayor PM2.5 promedio y cuál es su relación con la temperatura y humedad?</li>
+            </ol>
+          </div>
+          <div>
+            <h3>¿Por qué Power BI Desktop?</h3>
+            <ul>
+              <li><strong>Ingesta y limpieza (Power Query M):</strong> Permite tipificar 60.000 filas, derivar la dimensión mensual y manejar los 909 valores nulos sin alterar el CSV original.</li>
+              <li><strong>Modelado analítico con DAX:</strong> Medidas explícitas (<code>PM25 Promedio</code>, <code>Alertas ICA</code>, <code>Concentracion Promedio</code>) recalculan dinámicamente al filtrar por departamento.</li>
+              <li><strong>Visualización interactiva:</strong> Integra gráficos comparativos, series temporales, dispersión y tablas en un tablero accesible para toma de decisiones (Contreras García &amp; Cabrera Lozano, 2024; Picher Vera et al., 2018).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Diseño alineado con la Rúbrica de Evaluación (Criterio 1 y Criterio 2).</div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <h2>3. Tablero Power BI — Página 1: Resumen ICA y Contaminantes</h2>
+        <div class="img-wrap">
+          <img src="assets/pbi_pagina1_resumen.png" alt="Tablero Power BI Página 1: Resumen ICA y Contaminantes" />
+        </div>
+        <div class="grid-2" style="margin-top: 10px;">
+          <p style="font-size: 14px; margin: 0;"><strong>P1 y P2:</strong> El 95,49% de los registros corresponde a calidad <em>Buena</em> (41.739) o <em>Aceptable</em> (15.561); 1.791 registros (2,98%) representan alertas. El PM10 lidera en concentración media (48,23 ug/m3), seguido de O3 (35,07), NO2 (28,29) y PM2.5 (24,84).</p>
+          <p style="font-size: 14px; margin: 0;"><strong>P3:</strong> Santander presenta el promedio más alto de PM2.5 (25,52 ug/m3; 3,15% alertas), seguido de Atlántico (25,14; 3,12%). Bogotá D.C. aporta el mayor volumen absoluto de alertas (552) por concentrar 18.021 registros.</p>
+        </div>
+      </div>
+      <div class="caption">Captura real obtenida en Microsoft Power BI Desktop sobre el proyecto <code>CalidadAire_UNAD.pbip</code>.</div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <h2>4. Tablero Power BI — Página 2: Tendencia y Estaciones Críticas</h2>
+        <div class="img-wrap">
+          <img src="assets/pbi_pagina2_tendencias.png" alt="Tablero Power BI Página 2: Tendencia y Estaciones Críticas" />
+        </div>
+        <div class="grid-2" style="margin-top: 10px;">
+          <p style="font-size: 14px; margin: 0;"><strong>P4 (Evolución mensual):</strong> El PM2.5 oscila entre 24,36 ug/m3 (enero) y un pico de 25,50 ug/m3 en octubre; el PM10 alcanza su máximo en abril (49,24 ug/m3) y septiembre (48,88 ug/m3). Septiembre concentra el mayor número de alertas (208).</p>
+          <p style="font-size: 14px; margin: 0;"><strong>P5 (Estaciones y clima):</strong> Lideran Centro Histórico en Barranquilla (25,69 ug/m3) y Centro Bucaramanga (25,66 ug/m3). Las correlaciones de Pearson con temperatura (<em>r</em> = 0,0121) y humedad (<em>r</em> = 0,0003) confirman independencia lineal global.</p>
+        </div>
+      </div>
+      <div class="caption">Captura real de Power BI Desktop con gráfico de líneas, barras por estación, dispersión climática y tabla detallada.</div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <h2>5. Decisiones de Diseño y Hallazgos Clave</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Decisiones de diseño visual</h3>
+            <ul>
+              <li><strong>Separación en dos vistas temáticas:</strong> Evita saturar una sola pantalla y agrupa preguntas de estado actual (P1–P3) frente a preguntas temporales y de detalle por estación (P4–P5).</li>
+              <li><strong>Tarjetas KPI y segmentador superior:</strong> Permiten validar en segundos los totales (60.000 filas, 1.791 alertas) y filtrar por departamento.</li>
+              <li><strong>Trazabilidad de calidad de datos:</strong> Se conservaron los 909 registros <code>Sin Dato</code> (1,51%) para hacer visible la disponibilidad real de sensores.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Conocimientos extraídos</h3>
+            <ul>
+              <li>Aunque 69,56% de las mediciones son <em>Buenas</em>, los 1.791 eventos dañinos o moderados exigen seguimiento continuo por estación.</li>
+              <li>Los promedios departamentales de PM2.5 son cercanos entre sí (24,56 a 25,52 ug/m3), pero en estaciones urbanas puntuales los picos máximos alcanzan 70,10 ug/m3 (Suba, Bogotá).</li>
+              <li>La ausencia de correlación lineal con temperatura o humedad indica que la carga vehicular e industrial local pesa más que la variación térmica aislada en este conjunto.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Resultados verificados mediante análisis cuantitativo sobre <code>calidad_aire_colombia.csv</code>.</div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div>
+        <h2>6. Tendencias Actuales en Big Data y Visualización</h2>
+        <div class="grid-2">
+          <div class="kpi">
+            <h3>1. Analítica en tiempo real y streaming</h3>
+            <p style="font-size: 15px;">Integración de ingesta continua (como Apache Kafka y Spark Streaming) con tableros operativos que actualizan alertas ambientales en segundos en lugar de cortes mensuales por lotes.</p>
+          </div>
+          <div class="kpi">
+            <h3>2. Arquitecturas Lakehouse y Data Mesh</h3>
+            <p style="font-size: 15px;">Convergencia entre almacenamiento de bajo costo en lagos de datos y consultas SQL/BI directas sobre tablas abiertas (Delta Lake, Apache Iceberg) con gobierno descentralizado.</p>
+          </div>
+          <div class="kpi">
+            <h3>3. Inteligencia Artificial y BI aumentada</h3>
+            <p style="font-size: 15px;">Asistentes generativos y detección automática de anomalías integrados en herramientas como Power BI para consultar datos en lenguaje natural y explicar variaciones.</p>
+          </div>
+          <div class="kpi">
+            <h3>4. Calidad, trazabilidad y observabilidad</h3>
+            <p style="font-size: 15px;">Automatización de controles sobre valores faltantes (como el 1,51% <code>Sin Dato</code> detectado en sensores) y linaje de datos para decisiones confiables (Gutiérrez Hernández &amp; Ibarra Limas, 2024).</p>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Síntesis de tendencias contemporáneas aplicadas al ciclo de vida del dato en ingeniería.</div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div>
+        <h2>7. Conclusiones y Referencias</h2>
+        <ul>
+          <li>La combinación de Power Query, medidas DAX y gráficos diferenciados en Power BI Desktop permitió responder las cinco preguntas planteadas sobre 60.000 registros ambientales con precisión numérica.</li>
+          <li>La calidad del aire monitoreada es mayoritariamente favorable (95,49% entre Buena y Aceptable), pero presenta 1.791 alertas concentradas en episodios urbanos de PM10 y PM2.5.</li>
+          <li>La calidad del dato y la visualización clara son pasos indispensables para convertir grandes volúmenes de registros en información accionable para gestión ambiental.</li>
+        </ul>
+        <h3>Referencias (APA 7)</h3>
+        <ul style="font-size: 13.5px; line-height: 1.45;">
+          <li>Contreras García, J. M., &amp; Cabrera Lozano, R. (2024). Visualización de datos con Power BI: Data Visualization with Power BI. <em>Epsilon</em>.</li>
+          <li>Gutiérrez Hernández, N. I., &amp; Ibarra Limas, E. (2024). Base de Datos para Proyectos de Big Data. <em>Congreso Internacional de Investigación Academia Journals</em>.</li>
+          <li>Jiménez, J. H. (2021). <em>Presentación de Datos en Power BI</em> [OVI]. Repositorio Institucional UNAD.</li>
+          <li>Picher Vera, D., Martínez María-Dolores, S. M., &amp; Bernal García, J. J. (2018). <em>Big Data en la universidad y Power BI como el software más óptimo para alumnos universitarios</em>.</li>
+        </ul>
+      </div>
+      <div class="caption">Presentación pública desarrollada para la Tarea 5 del curso Big Data (202016911) — UNAD.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dots" id="dots"></div>
+    <div class="nav-btns">
+      <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+      <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('slideCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let current = 0;
+
+    slides.forEach((_, idx) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (idx === 0 ? ' active' : '');
+      d.onclick = () => showSlide(idx);
+      dotsEl.appendChild(d);
+    });
+
+    function showSlide(n) {
+      current = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      counterEl.textContent = `Diapositiva ${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    function changeSlide(delta) { showSlide(current + delta); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') changeSlide(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') changeSlide(-1);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
